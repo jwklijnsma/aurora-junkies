@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -87,11 +88,11 @@ func TestSlug(t *testing.T) {
 }
 
 func TestMetNoWithFallback(t *testing.T) {
-	var metHits int
+	var metHits atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/weatherapi/locationforecast/2.0/compact":
-			metHits++
+			metHits.Add(1)
 			if r.Header.Get("User-Agent") == "" {
 				http.Error(w, "no UA", 403)
 				return
@@ -119,9 +120,9 @@ func TestMetNoWithFallback(t *testing.T) {
 		t.Fatalf("%+v %+v", ws[0], ws[1])
 	}
 	// the MET Norway answer is reused until it expires
-	hits := metHits
+	hits := metHits.Load()
 	c.Fetch(context.Background(), ps[:1])
-	if metHits != hits {
+	if metHits.Load() != hits {
 		t.Fatal("cached answer not reused")
 	}
 }
