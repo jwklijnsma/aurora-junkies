@@ -1,0 +1,229 @@
+{
+ "lang": "en",
+ "title": "Aurora Guide: From Solar Flare to Northern Lights",
+ "subtitle": "How to spot eruptions and what to do next",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Intro",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "This guide uses the [Aurora Hunter Dashboard](https://www.aurora-junkies.net) as an example, but the frontend barely matters. Most dashboards pull from the same NOAA data. At the end you'll find a link list with visual products and raw data so you can build your own dashboard if you like.\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase1",
+   "title": "Phase 1: Flare on the Sun",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "The cycle starts with a **solar flare**, clearly visible on NOAA's **GOES Thematic Map**. Blue marks quiet regions, yellow highlights active areas, and purple pixels mark flares. Once you see that signal, things get interesting.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/goes_thematic_map.png",
+       "alt": "GOES Thematic Map",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "NOAA also provides an **experimental “Latest Flare”** view - useful for gauging the **strength** of the event.  \nThe **direction** of any potential CME is **not** visible here; you need **coronagraph** imagery for that (see below).\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/goes_last_flare.png",
+       "alt": "GOES Last Flare",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "For **strength**, watch the **X-ray flux**. It can take a while for the curve to ramp, but a strong flare will stand out. Higher classes (C/M/**X**, e.g. **X5.1**) mean a more energetic flare - aurora later depends on the **CME geometry** and the **IMF** (Interplanetary Magnetic Field).\nOn the right you see three X-class flares; the last one is an X5.1. Flares like this are rare in a solar cycle.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/xray_flux.png",
+       "alt": "X-Ray Flux",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "The **proton flux** can hint at magnetic connection to Earth. It often reacts hours later. It does **not directly** predict aurora, but elevated readings suggest stronger **magnetic connectivity**, so the odds improve that a CME will reach us.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/proton_flux.png",
+       "alt": "Proton Flux",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "For the **direction**, we monitor **LASCO C2/C3** and **GOES-19 CCOR-1** for visual confirmation. Ideally you spot a **full halo** (a bright ring around the Sun). That points to an Earth-directed component, even though halos can still be off-axis. LASCO also has occasional update gaps. Don't rush to conclude “nothing is coming” just because the feed is quiet for a bit. Halos are usually weaker than in this example - this was an X5.1 flare. The red ring marks a clearly off-axis halo; the CME only grazed Earth in the end.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/lasco.png",
+       "alt": "Lasco C2+C3 + GOES-19 CCOR-1",
+       "caption": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase2",
+   "title": "Phase 2: Waiting for Arrival",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Depending on speed it usually takes **1-4 days** for the storm to arrive (extremely fast CMEs can make it in **15-18 hours**). Meanwhile it's worth watching updates from the **NOAA WSA-ENLIL** model.\n\nIn the ENLIL plots: **yellow circle** = Sun, **red dot** = **STEREO-A**, **green dot** = Earth. Remember: these are **model outputs** - CMEs can arrive earlier or later, or narrowly miss the planet.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/wsa-enlil.png",
+       "alt": "WSA-ENLIL",
+       "caption": "The Earth gets hit by a storm."
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Also monitor **real-time solar wind** at **L1** (e.g. DSCOVR). Spikes in **speed (V)** and/or **density (N)** usually mark the arrival front. Extreme examples show towering peaks; on average the maxima are lower.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/speed_density.png",
+       "alt": "Speed+Density",
+       "caption": "A wave has arrived and WSA-ENLIL predicts more."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase3",
+   "title": "Phase 3: Waiting for the Reconnection Event",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "A CME arrival alone does not guarantee aurora. The decisive factor is the IMF **Bz** component. **Southward (negative)** favors coupling; **Bt** (total field) amplifies the effect. Ideal conditions are **very negative Bz** and **high Bt** - the larger the spread, the better.\n**Bz fluctuates** strongly, often in waves. If it looks unfavorable now, it can swing to perfect in minutes. The best case is **consistently negative** Bz; strong oscillations can foreshadow an imminent southward plunge.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/bt_bz.png",
+       "alt": "Bt+Bz",
+       "caption": "Bt and Bz can change very quickly."
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "The **Hemispheric Power Index (HPI)** is helpful - it approximates how much magnetic energy Earth absorbs. You'll often see it correlate with **Bt** and **Bz**. Rough rule of thumb: around **50 GW** your chances rise notably; above **100 GW** things usually get intense.  \n**Location** matters: the closer to the equator, the higher HPI needs to climb for visible aurora.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/hpi.png",
+       "alt": "HPI",
+       "caption": "With a spike like this, stop staring at the plots and head outside."
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "So why are you still reading? Now it's time to **step outside** and watch the sky. **Lady Aurora** can decide to dance anytime - nobody knows exactly **when or where**. Scientifically we're waiting for the **reconnection event**, when solar wind couples into Earth's magnetosphere and streams along the field lines to the poles - that's when the aurora “switches on.”\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coronalholes",
+   "title": "On Coronal Holes and High-Speed Streams",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Not every aurora starts with a flare. During quieter solar periods you'll often notice **coronal holes** - darker patches on EUV images where the Sun's magnetic field opens into space. These regions let **fast solar wind** escape, forming **high-speed streams (HSS)** that co-rotate with the Sun.  \n\nWhen one of these streams sweeps past Earth, it can trigger **recurrent geomagnetic activity** - smaller than flare-driven storms, but often longer-lasting and easier to predict.\n\nUnlike CMEs, high-speed streams **don't blast outward suddenly**. Instead, they emerge continuously from the hole and interact with the slower solar wind ahead. This creates a **compression region** (CIR) - a turbulent boundary that can enhance the IMF and increase the chance of southward Bz.\n\nYou can spot these events on **ACE/DSCOVR** data as a **gradual rise in speed (V)** to around **600-800 km/s**, moderate **density (N)**, and a **fluctuating Bz** that occasionally dips south. Expect **Kp 4-6** levels and auroras lasting **2-4 nights** rather than one intense burst.\n\nCoronal holes **rotate with the Sun (~27 days)**, so the same one may face Earth again about a month later - producing another auroral window almost on schedule.  \n\nThese are sometimes called **“recurrent” storms**. They're perfect for aurora watchers: predictable, slow-building, and often stretching over several evenings with calm, shimmering arcs.\n\nDuring **solar minimum**, coronal holes dominate auroral activity. During **solar maximum**, they coexist with CMEs, offering a mix of explosive and gentle storms.\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kp",
+   "title": "And what about Kp?!",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "You noticed **Kp** barely shows up - intentionally:\n\n- **Kp** is a **three-hour index**, so it's **retrospective**.  \n- It **accumulates** across the interval. Around the boundary it can briefly show **Kp 0** before rising again - easy to misread.\n\nTreat Kp as a **coarse indicator** of how far south the oval extends. For **minute-scale nowcasting**, **IMF/solar wind** (**Bz**, **Bt**, **V**, **N**) and **HPI/OVATION** are far more helpful.  \nIf Kp **spikes quickly**, that's your cue to get outside instead of refreshing charts. ;)\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/kp.png",
+       "alt": "Kp",
+       "caption": "The 3-hour cycle of the Kp index."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "title": "Link List: Tools / Raw Data / Webcams",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "- [Auroral Oval (now)](https://spaceweather2.uit.no/noswe/Aurora/Nowcast/tromso.jpg)\n- [Auroral Oval (+1h)](https://spaceweather2.uit.no/noswe/Aurora/Forecast1h/tromso.jpg)\n- [Auroral Oval (+4h)](https://spaceweather2.uit.no/noswe/Aurora/Forecast4h/tromso.jpg)\n- [WSA-ENLIL](https://www.swpc.noaa.gov/products/wsa-enlil-solar-wind-prediction)  \n- [GOES Last Flare](https://services.swpc.noaa.gov/images/flares/)  \n- [GOES X-ray Flux](https://www.swpc.noaa.gov/products/goes-x-ray-flux)  \n- [GOES Thematic Map](https://services.swpc.noaa.gov/images/animations/suvi/primary/map/latest.png)  \n- [GOES Proton Flux](https://www.swpc.noaa.gov/products/goes-proton-flux)  \n- [CCOR-1 Diff Coronagraph](https://services.swpc.noaa.gov/images/animations/ccor1-diff/latest.jpg)   \n- [LASCO C2](https://services.swpc.noaa.gov/images/animations/lasco-c2/latest.jpg)  \n- [LASCO C3](https://services.swpc.noaa.gov/images/animations/lasco-c3/latest.jpg)  \n- [Delta B](https://services.swpc.noaa.gov/images/animations/geospace/global/latest.png)  \n- [Real-Time Solar Wind (V, N, Bz, Bt)](https://www.swpc.noaa.gov/products/real-time-solar-wind)  \n- [OVATION “Aurora - 30-min Forecast”](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast)  \n- [OVATION Probability JSON](https://services.swpc.noaa.gov/json/ovation_aurora_latest.json)  \n- [Planetary K-Index (Kp)](https://www.swpc.noaa.gov/products/planetary-k-index)  \n"
+      },
+      {
+       "type": "text",
+       "markdown": "- [ENLIL Time Series JSON](https://services.swpc.noaa.gov/json/enlil_time_series.json)\n- [Solar Wind Magnetic Field JSON](https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json)\n- [Planetary K Index 1m JSON](https://services.swpc.noaa.gov/json/planetary_k_index_1m.json)\n- [Planetary K Index JSON](https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json)\n- [Propagated Solar Wind 1h JSON](https://services.swpc.noaa.gov/products/geospace/propagated-solar-wind-1-hour.json)\n- [X-Ray Flux 3d JSON](https://services.swpc.noaa.gov/json/goes/primary/xrays-3-day.json)\n- [Integral Protons 3d JSON](https://services.swpc.noaa.gov/json/goes/primary/integral-protons-3-day.json)\n- [Solar Wind Plasma 3d JSON](https://services.swpc.noaa.gov/products/solar-wind/plasma-3-day.json)\n- [Solar Wind Magnetics 3d JSON](https://services.swpc.noaa.gov/products/solar-wind/mag-3-day.json)\n- [Hemispheric Power Index TXT](https://services.swpc.noaa.gov/text/aurora-nowcast-hemi-power.txt)\n"
+      },
+      {
+       "type": "text",
+       "markdown": "- [Abisko (SE)](https://aurorainfo.eu/aurora-live-cameras/abisko-lights-over-lapland-sweden-aurora-live-camera.jpg)\n- [Nordkapp (NO)](https://live-image.panomax.com/cams/5067/recent_reduced.jpg)\n- [Porjus (SE)](https://uk.jokkmokk.jp/photo/nr3/latest.jpg)\n- [Setermoen (NO)](https://www.yr.no/webcams/1/2000/setermoen/3.jpg)\n- [Skjervøy (NO)](https://www.yr.no/webcams/1/900/skjervoy/1.jpg)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

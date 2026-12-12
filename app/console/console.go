@@ -122,7 +122,8 @@ func fetch(cfg *config.Config, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stdout, "%-14s %10d  %% max north, observed %s\n", "ovation", r.Ovation.Max(true), r.Ovation.Observed.Format(time.RFC3339))
 	}
 	locs, _ := locations.Load(cfg.LocationsFile, defaults.Locations)
-	ws, werr := (&locations.WeatherClient{Base: cfg.WeatherBase}).Fetch(ctx, locs)
+	ua := "aurora-junkies/" + cfg.Version + " (+https://github.com/jwklijnsma/aurora-junkies)"
+	ws, werr := (&locations.WeatherClient{Base: cfg.WeatherBase, MetBase: cfg.MetNoBase, Source: cfg.WeatherSource, UserAgent: ua}).Fetch(ctx, locs)
 	ok := 0
 	for _, w := range ws {
 		if w != nil {

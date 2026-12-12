@@ -18,6 +18,7 @@ import (
 	"github.com/jwklijnsma/aurora-junkies/app/imagecache"
 	"github.com/jwklijnsma/aurora-junkies/app/locations"
 	sw "github.com/jwklijnsma/aurora-junkies/app/spaceweather"
+	"github.com/jwklijnsma/aurora-junkies/app/stormwatch"
 	"github.com/jwklijnsma/aurora-junkies/app/webcams"
 	"github.com/jwklijnsma/aurora-junkies/config"
 	"github.com/jwklijnsma/aurora-junkies/config/defaults"
@@ -60,9 +61,14 @@ func New(cfg *config.Config, log *slog.Logger, o Options) (*App, error) {
 	ua := "aurora-junkies/" + cfg.Version + " (+https://github.com/jwklijnsma/aurora-junkies)"
 	images := imagecache.New(2 * time.Minute)
 	images.UserAgent = ua
+	var alerts *stormwatch.Telegram
+	if cfg.TelegramToken != "" {
+		alerts = &stormwatch.Telegram{Token: cfg.TelegramToken, Chat: cfg.TelegramChat}
+	}
 	col := collector.New(collector.Options{
+		Alerts:    alerts,
 		SW:        &sw.Client{Base: cfg.SWPCBase, UserAgent: ua},
-		Weather:   &locations.WeatherClient{Base: cfg.WeatherBase},
+		Weather:   &locations.WeatherClient{Base: cfg.WeatherBase, MetBase: cfg.MetNoBase, Source: cfg.WeatherSource, UserAgent: ua},
 		Store:     store,
 		Images:    images,
 		Locations: locs,

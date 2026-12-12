@@ -91,3 +91,8 @@ export function goodColour(p: number, alpha = 1): string {
   const light = 55 + 10 * x;
   return `hsla(${hue.toFixed(0)},${sat.toFixed(0)}%,${light.toFixed(0)}%,${alpha})`;
 }
+
+/** Colour for a storm level 0 (quiet) .. 7 (G5). */
+export function stormColour(level: number, alpha = 1): string {
+  return colour(SERIES.kp, [1, 3, 4.2, 5, 6, 7, 8, 9][Math.min(7, Math.max(0, level))], alpha);
+}

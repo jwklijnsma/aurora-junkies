@@ -77,7 +77,7 @@ func get(t *testing.T, h http.Handler, path string, want int) map[string]any {
 
 func TestLiveSources(t *testing.T) {
 	up := upstream(t)
-	app := newApp(t, map[string]string{"AURORA_SWPC_URL": up.URL, "AURORA_WEATHER_URL": up.URL})
+	app := newApp(t, map[string]string{"AURORA_SWPC_URL": up.URL, "AURORA_WEATHER_URL": up.URL, "AURORA_METNO_URL": up.URL})
 	h := app.Handler
 
 	get(t, h, "/readyz", 503)
@@ -162,7 +162,7 @@ func TestBrokenUpstream(t *testing.T) {
 		http.Error(w, "maintenance", 503)
 	}))
 	defer down.Close()
-	app := newApp(t, map[string]string{"AURORA_SWPC_URL": down.URL, "AURORA_WEATHER_URL": down.URL})
+	app := newApp(t, map[string]string{"AURORA_SWPC_URL": down.URL, "AURORA_WEATHER_URL": down.URL, "AURORA_METNO_URL": down.URL})
 	app.Collector.RefreshSpaceWeather(context.Background())
 	app.Collector.RefreshWeather(context.Background())
 	info := get(t, app.Handler, "/api/v1/info", 200)

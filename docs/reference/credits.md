@@ -8,9 +8,15 @@ All data comes from public sources. Please respect their terms.
 | Dst | World Data Center for Geomagnetism, Kyoto, via NOAA SWPC |
 | Sun image (AIA 193 Å) | [NASA SDO](https://sdo.gsfc.nasa.gov/) |
 | Coronagraph (LASCO C3) | [SOHO](https://soho.nascom.nasa.gov/) (ESA/NASA) |
-| Cloud cover, temperature, wind | [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) |
+| Cloud cover, temperature, wind | [MET Norway](https://api.met.no/) (CC BY 4.0, the yr.no model) and [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) |
 | Map tiles | © OpenStreetMap contributors, © CARTO |
-| Webcams | Their owners: IRF Kiruna, UiT The Arctic University of Norway, Sodankylä Geophysical Observatory, jokkmokk.jp (Porjus) |
+| Webcams | Their owners, linked from every webcam card: among others IRF Kiruna, UiT, FMI, Sodankylä Geophysical Observatory, UNIS/KHO, University of Alaska, University of Calgary (TREx), yr.no, Panomax, jokkmokk.jp and the Antarctic programmes of Australia, Russia, Japan, Germany, Norway, New Zealand and NOAA |
+
+## toxyl's aurora-junkies
+
+This project started as a rewrite of [aurora-junkies.net](https://www.aurora-junkies.net) by
+toxyl. With his permission it uses his storm-level scoring and state machine, his list of
+locations and webcams, and his aurora guide (the Guide page, English and German).
 
 The webcam images are fetched at most every 2 minutes per camera and each card links to
 the owner's site.

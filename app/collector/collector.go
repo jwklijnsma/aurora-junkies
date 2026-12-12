@@ -18,6 +18,7 @@ import (
 	"github.com/jwklijnsma/aurora-junkies/app/imagecache"
 	"github.com/jwklijnsma/aurora-junkies/app/locations"
 	sw "github.com/jwklijnsma/aurora-junkies/app/spaceweather"
+	"github.com/jwklijnsma/aurora-junkies/app/stormwatch"
 	"github.com/jwklijnsma/aurora-junkies/app/webcams"
 )
 
@@ -42,6 +43,7 @@ type Options struct {
 	Offline   bool
 	Log       *slog.Logger
 	Now       func() time.Time
+	Alerts    *stormwatch.Telegram // nil = storm level changes are only logged
 }
 
 // Collector holds the live state.
@@ -56,6 +58,9 @@ type Collector struct {
 	lastSW      time.Time
 	lastWeather time.Time
 	backfilled  bool
+	storm       *stormwatch.Machine
+	stormAt     time.Time // last minute evaluated
+	lastAlert   string
 }
 
 // New makes a collector and registers the images it serves.
@@ -63,7 +68,8 @@ func New(o Options) *Collector {
 	if o.Now == nil {
 		o.Now = time.Now
 	}
-	c := &Collector{o: o, forecast: sw.Samples{}, weather: map[string]*locations.Weather{}, errors: map[string]string{}}
+	c := &Collector{o: o, forecast: sw.Samples{}, weather: map[string]*locations.Weather{}, errors: map[string]string{},
+		storm: stormwatch.New()}
 	for _, s := range SpaceImages {
 		src := imagecache.Source{URL: s.URL}
 		if s.ID == "enlil" {
@@ -152,6 +158,71 @@ func (c *Collector) RefreshSpaceWeather(ctx context.Context) {
 		c.backfilled = true
 		c.lastSW = now
 	}
+	c.evaluateStormLocked(ctx, now)
+}
+
+// valuesAt reads the storm inputs from the history as they were at t.
+func (c *Collector) valuesAt(t time.Time) (stormwatch.Values, bool) {
+	get := func(name string, maxAge time.Duration) float64 {
+		p, ok := c.o.Store.At(name, t, maxAge)
+		if !ok {
+			return 0
+		}
+		return p.V
+	}
+	if _, ok := c.o.Store.At(sw.Speed, t, 30*time.Minute); !ok {
+		return stormwatch.Values{}, false
+	}
+	return stormwatch.Values{
+		Speed: get(sw.Speed, 30*time.Minute), Density: get(sw.Density, 30*time.Minute),
+		Pressure: get(sw.DynPressure, 30*time.Minute), Bt: get(sw.Bt, 30*time.Minute),
+		Bz: get(sw.Bz, 30*time.Minute), HPINorth: get(sw.HPINorth, time.Hour), HPISouth: get(sw.HPISouth, time.Hour),
+		Dst: get(sw.Dst, 3*time.Hour), Kp: get(sw.Kp, time.Hour),
+	}, true
+}
+
+// evaluateStormLocked feeds the storm machine one evaluation per minute since
+// the last one (the first time: the last hour, silently, to start in the right
+// state). The data is a couple of minutes behind, so it stops 2 minutes ago.
+func (c *Collector) evaluateStormLocked(ctx context.Context, now time.Time) {
+	end := now.Add(-2 * time.Minute).Truncate(time.Minute)
+	start := c.stormAt.Add(time.Minute)
+	replay := c.stormAt.IsZero()
+	if replay || end.Sub(start) > 3*time.Hour {
+		start, replay = end.Add(-time.Hour), true
+	}
+	var alert string
+	for t := start; !t.After(end); t = t.Add(time.Minute) {
+		v, ok := c.valuesAt(t)
+		if !ok {
+			continue
+		}
+		if a := c.storm.Process(t, v); a != "" && !replay {
+			alert = a
+		}
+		c.stormAt = t
+	}
+	if alert == "" {
+		return
+	}
+	c.lastAlert = alert
+	c.o.Log.Info("storm level changed", "alert", alert)
+	if c.o.Alerts != nil && !c.o.Demo {
+		go func() {
+			sctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
+			defer cancel()
+			if err := c.o.Alerts.Send(sctx, "aurora-junkies: "+alert); err != nil {
+				c.o.Log.Warn("sending the storm alert failed", "err", err)
+			}
+		}()
+	}
+}
+
+// Storm returns the storm level and the last alert text.
+func (c *Collector) Storm() (stormwatch.State, string) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.storm.State(), c.lastAlert
 }
 
 // places returns every location and webcam, for the weather request.

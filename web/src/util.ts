@@ -32,7 +32,7 @@ export function sortRated(rows: Rated[], by: SortKey, desc: boolean): Rated[] {
   });
 }
 
-export const PAGES = ["dashboard", "history", "map", "webcams", "locations"] as const;
+export const PAGES = ["dashboard", "history", "map", "webcams", "locations", "guide"] as const;
 export type Page = (typeof PAGES)[number];
 
 /** #history -> "history"; anything unknown is the dashboard. */

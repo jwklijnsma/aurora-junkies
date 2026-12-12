@@ -27,10 +27,12 @@ Open <http://localhost:8080>. No API keys. Try it without network with `-e AUROR
 | Dashboard | Bt, Bz, speed, density, pressure, X-rays, HPI, Dst and Kp for the last 3 days, ENLIL 3 days ahead, the Sun, the coronagraph, the aurora oval and the best webcams now |
 | History | 24 hours to 90 days, with min/avg/max (kept on disk, not just NOAA's 7 days) |
 | Map | OVATION oval, night side, every location and webcam |
-| Webcams | All-sky cameras ranked by score, probability, clear sky or temperature |
-| Locations | Every place: probability × darkness × clear sky = score |
+| Webcams | ~50 all-sky and sky cameras, Arctic and Antarctic, ranked by score, probability, clear sky or temperature |
+| Locations | About 180 places: probability × darkness × clear sky = score |
+| Guide | From solar flare to northern lights: what to watch, and when (EN/DE) |
 
-Plus `/metrics` for Prometheus, a JSON API, and English, Nederlands and Frysk.
+Plus storm levels (Quiet … G5) with optional Telegram alerts, `/metrics` for Prometheus,
+a JSON API, and English, Nederlands and Frysk.
 
 ## How it is built
 
@@ -46,5 +48,8 @@ make demo   # run with made-up data on :8080
 
 Data: NOAA SWPC, NASA SDO, SOHO, Open-Meteo and the camera owners — see
 [Data and credits](https://jwklijnsma.github.io/aurora-junkies/reference/credits/).
+
+Based on toxyl's [aurora-junkies.net](https://www.aurora-junkies.net): the storm scoring,
+the location and webcam lists and the guide are his, used with permission.
 
 MIT licensed.

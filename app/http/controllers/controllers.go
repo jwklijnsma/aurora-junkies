@@ -115,6 +115,8 @@ func (d *Deps) Now(w http.ResponseWriter, _ *http.Request) {
 	if ls := d.Collector.Locations(); len(ls) > 0 {
 		resp["best_location"] = ls[0]
 	}
+	st, alert := d.Collector.Storm()
+	resp["storm"] = map[string]any{"level": st.Level, "name": st.Name, "score": st.Score, "since": st.Since, "last_alert": alert}
 	writeJSON(w, http.StatusOK, resp)
 }
 

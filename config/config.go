@@ -20,6 +20,10 @@ type Config struct {
 	KeepDays       int           // history kept on disk
 	SWPCBase       string        // NOAA SWPC, without a trailing slash
 	WeatherBase    string        // Open-Meteo forecast API base
+	MetNoBase      string        // MET Norway API base (yr.no); empty with WeatherSource openmeteo
+	WeatherSource  string        // metno (MET Norway, Open-Meteo as fallback) or openmeteo
+	TelegramToken  string        // storm alerts: bot token (optional)
+	TelegramChat   string        // storm alerts: chat id
 	LocationsFile  string        // optional JSON list replacing the built-in locations
 	WebcamsFile    string        // optional JSON list replacing the built-in webcams
 	Demo           bool          // synthetic data, no network (screenshots, tests)
@@ -35,6 +39,10 @@ func Load(version string) (*Config, error) {
 		DataDir:       env("AURORA_DATA_DIR", "./storage"),
 		SWPCBase:      strings.TrimRight(env("AURORA_SWPC_URL", "https://services.swpc.noaa.gov"), "/"),
 		WeatherBase:   strings.TrimRight(env("AURORA_WEATHER_URL", "https://api.open-meteo.com"), "/"),
+		MetNoBase:     strings.TrimRight(env("AURORA_METNO_URL", "https://api.met.no"), "/"),
+		WeatherSource: strings.ToLower(env("AURORA_WEATHER_SOURCE", "metno")),
+		TelegramToken: os.Getenv("AURORA_TELEGRAM_TOKEN"),
+		TelegramChat:  os.Getenv("AURORA_TELEGRAM_CHAT_ID"),
 		LocationsFile: os.Getenv("AURORA_LOCATIONS_FILE"),
 		WebcamsFile:   os.Getenv("AURORA_WEBCAMS_FILE"),
 		Version:       version,
@@ -55,7 +63,13 @@ func Load(version string) (*Config, error) {
 	if c.Offline, err = boolean("AURORA_OFFLINE"); err != nil {
 		return nil, err
 	}
-	for name, u := range map[string]string{"AURORA_SWPC_URL": c.SWPCBase, "AURORA_WEATHER_URL": c.WeatherBase} {
+	if c.WeatherSource != "metno" && c.WeatherSource != "openmeteo" {
+		return nil, fmt.Errorf("AURORA_WEATHER_SOURCE: %q must be metno or openmeteo", c.WeatherSource)
+	}
+	if (c.TelegramToken == "") != (c.TelegramChat == "") {
+		return nil, fmt.Errorf("AURORA_TELEGRAM_TOKEN and AURORA_TELEGRAM_CHAT_ID go together: set both or neither")
+	}
+	for name, u := range map[string]string{"AURORA_SWPC_URL": c.SWPCBase, "AURORA_WEATHER_URL": c.WeatherBase, "AURORA_METNO_URL": c.MetNoBase} {
 		p, perr := url.Parse(u)
 		if perr != nil || (p.Scheme != "http" && p.Scheme != "https") || p.Host == "" {
 			return nil, fmt.Errorf("%s: %q is not an http(s) URL", name, u)

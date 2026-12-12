@@ -23,6 +23,7 @@ your reverse proxy if it should not be public.
 | `aurora_value_timestamp_seconds` | `series` |
 | `aurora_ovation_max_percent` | `hemisphere` |
 | `aurora_location_score`, `aurora_location_probability_percent` | `location`, `country` |
+| `aurora_storm_level`, `aurora_storm_score` | |
 | `aurora_source_errors` | |
 | `aurora_last_refresh_timestamp_seconds` | |
 
@@ -30,10 +31,10 @@ An Alertmanager rule for a storm:
 
 ```yaml
 - alert: AuroraLikely
-  expr: aurora_value{series="kp"} >= 5 and aurora_value{series="bz"} < -5
+  expr: aurora_storm_level >= 3   # G1 or more
   for: 15m
   annotations:
-    summary: "Kp {{ $value }} with southward Bz: go outside"
+    summary: "Geomagnetic storm: go outside"
 ```
 
 And for stale data:

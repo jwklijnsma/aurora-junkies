@@ -22,6 +22,7 @@ export interface NowResponse {
   values: Record<string, { t: number; v: number }>;
   ovation?: { observed: string; forecast: string; north_max: number; south_max: number };
   best_location?: Rated;
+  storm?: { level: number; name: string; score: number; since: string; last_alert: string };
 }
 
 export interface Weather {
@@ -30,6 +31,8 @@ export interface Weather {
   feels_like: number;
   wind: number;
   rain: number;
+  fog?: number;
+  source?: string;
   at: number;
 }
 
