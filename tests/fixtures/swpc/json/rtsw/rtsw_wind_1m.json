@@ -1,0 +1,3 @@
+[{"time_tag":"2026-12-12T16:49:00","active":true,"source":"SOLAR1","proton_speed":385,"proton_temperature":66030,"proton_density":0.85},
+ {"time_tag":"2026-12-12T16:48:00","active":true,"source":"SOLAR1","proton_speed":390.5,"proton_density":1.1},
+ {"time_tag":"2026-12-12T16:48:00","active":false,"source":"ACE","proton_speed":999,"proton_density":99}]

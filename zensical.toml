@@ -1,0 +1,82 @@
+# aurora-junkies documentation - built with Zensical (https://zensical.org)
+#   pip install -r requirements-docs.txt
+#   zensical serve            # preview on http://localhost:8000
+#   zensical build --strict   # what CI runs
+
+[project]
+site_name = "aurora-junkies"
+site_description = "A self-hosted aurora dashboard: space weather, OVATION forecast, cloud cover and all-sky webcams"
+site_url = "https://jwklijnsma.github.io/aurora-junkies/"
+repo_url = "https://github.com/jwklijnsma/aurora-junkies"
+repo_name = "jwklijnsma/aurora-junkies"
+edit_uri = "edit/main/docs/"
+copyright = "aurora-junkies - MIT licensed"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
+    { "Install" = "getting-started/install.md" },
+    { "Configuration" = "getting-started/configuration.md" },
+  ] },
+  { "Using it" = [
+    { "What the numbers mean" = "usage/dashboard.md" },
+    { "HTTP API and metrics" = "usage/api.md" },
+  ] },
+  { "Reference" = [
+    { "How it works" = "reference/architecture.md" },
+    { "Development" = "reference/development.md" },
+    { "Releases and updates" = "reference/releases.md" },
+    { "Data and credits" = "reference/credits.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "search.highlight",
+]
+
+[project.theme.icon]
+logo = "material/weather-night"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "green"
+toggle.icon = "material/weather-night"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "green"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.snippets = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
