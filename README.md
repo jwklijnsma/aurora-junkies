@@ -1,3 +1,50 @@
 # aurora-junkies
 
-A self-hosted aurora dashboard. Work in progress.
+[![ci](https://github.com/jwklijnsma/aurora-junkies/actions/workflows/ci.yml/badge.svg)](https://github.com/jwklijnsma/aurora-junkies/actions/workflows/ci.yml)
+[![docker](https://github.com/jwklijnsma/aurora-junkies/actions/workflows/docker.yml/badge.svg)](https://github.com/jwklijnsma/aurora-junkies/actions/workflows/docker.yml)
+[![docs](https://github.com/jwklijnsma/aurora-junkies/actions/workflows/docs.yml/badge.svg)](https://jwklijnsma.github.io/aurora-junkies/)
+
+A self-hosted aurora dashboard: live solar wind and geomagnetic indices from NOAA, the
+OVATION aurora forecast, the ENLIL model ahead, cloud cover for every place you'd drive
+to, and public all-sky webcams — on one dark page, in one small container.
+
+![dashboard](docs/assets/dashboard.png)
+
+**Docs: <https://jwklijnsma.github.io/aurora-junkies/>**
+
+## Quick start
+
+```bash
+docker run -d --name aurora -p 8080:8080 -v aurora-data:/data ghcr.io/jwklijnsma/aurora-junkies:latest
+```
+
+Open <http://localhost:8080>. No API keys. Try it without network with `-e AURORA_DEMO=true`.
+
+## Pages
+
+| Page | What you get |
+| --- | --- |
+| Dashboard | Bt, Bz, speed, density, pressure, X-rays, HPI, Dst and Kp for the last 3 days, ENLIL 3 days ahead, the Sun, the coronagraph, the aurora oval and the best webcams now |
+| History | 24 hours to 90 days, with min/avg/max (kept on disk, not just NOAA's 7 days) |
+| Map | OVATION oval, night side, every location and webcam |
+| Webcams | All-sky cameras ranked by score, probability, clear sky or temperature |
+| Locations | Every place: probability × darkness × clear sky = score |
+
+Plus `/metrics` for Prometheus, a JSON API, and English, Nederlands and Frysk.
+
+## How it is built
+
+- **Go** in a Laravel-style layout (`app/`, `bootstrap/`, `config/`, `routes/`, an
+  artisan-like `aurora` command), standard library only.
+- **React** (Vite, Leaflet) embedded in the binary.
+- Distroless image, non-root, read-only root filesystem, amd64 and arm64.
+
+```bash
+make test   # Go + UI tests (offline, against fixtures of the real NOAA formats)
+make demo   # run with made-up data on :8080
+```
+
+Data: NOAA SWPC, NASA SDO, SOHO, Open-Meteo and the camera owners — see
+[Data and credits](https://jwklijnsma.github.io/aurora-junkies/reference/credits/).
+
+MIT licensed.

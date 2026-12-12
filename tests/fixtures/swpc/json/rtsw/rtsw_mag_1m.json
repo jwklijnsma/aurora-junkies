@@ -1,0 +1,4 @@
+[{"time_tag":"2026-12-12T16:51:00","active":true,"source":"SOLAR1","bt":2.29,"bx_gsm":-0.89,"by_gsm":-1.36,"bz_gsm":-1.61},
+ {"time_tag":"2026-12-12T16:51:00","active":false,"source":"ACE","bt":9.99,"bz_gsm":9.99},
+ {"time_tag":"2026-12-12T16:50:00","active":true,"source":"SOLAR1","bt":2.41,"bz_gsm":-2.05},
+ {"time_tag":"2026-12-12T16:49:00","active":true,"source":"SOLAR1","bt":null,"bz_gsm":null}]

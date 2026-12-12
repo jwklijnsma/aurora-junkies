@@ -1,0 +1,76 @@
+name: auto-release
+
+# Starts the release workflow on its own:
+#   - right after one of your PRs is merged into main (not bot PRs);
+#   - every Monday, for whatever was merged since the last release (bot updates).
+# It does nothing when main has no commits since the last tag.
+#
+# The bump comes from the labels on the PRs merged since the last release:
+#   release:major -> major, release:minor -> minor, otherwise patch.
+# Label a PR no-release to keep its merge from starting a release (it still goes
+# out with the next one). Minor/major by hand: Actions -> release -> Run workflow.
+
+on:
+  # A push to main (a merged PR). pull_request_target ended in "startup_failure"
+  # in this repository, so the merged PR is looked up from the pushed commit.
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * 1"   # Mondays 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ${{ vars.AURORA_RUNNER == 'self-hosted' && !github.event.pull_request.head.repo.fork && fromJSON('["self-hosted","projects"]') || 'ubuntu-latest' }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write        # start release.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Pick the bump and start the release
+        env:
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = push ]; then
+            # Only a merge of one of your own PRs starts a release; bot updates
+            # (Renovate) and PRs labelled no-release wait for the Monday run.
+            pr=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '[.[] | select(.merged_at != null)][0] // empty')
+            if [ -z "$pr" ]; then
+              echo "Not a PR merge; nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            author=$(jq -r '.user.login' <<< "$pr"); head=$(jq -r '.head.ref' <<< "$pr")
+            if [[ "$author" == *"[bot]" || "$head" == renovate/* ]] || jq -e '.labels | map(.name) | index("no-release")' <<< "$pr" >/dev/null; then
+              echo "PR #$(jq -r .number <<< "$pr") by $author ($head): no release now." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+          fi
+          last=$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || true)
+          new=$(git rev-list --count "${last:+$last..}HEAD")
+          echo "Last release: ${last:-none}; commits since: $new" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$new" -eq 0 ]; then
+            echo "Nothing to release." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+
+          # PRs merged into main since the last release, and their labels.
+          since=$( [ -n "$last" ] && git log -1 --format=%ct "$last" || echo 0 )
+          labels=$(gh api --paginate "repos/$REPO/pulls?state=closed&base=main&per_page=100" \
+                     --jq ".[] | select(.merged_at != null and (.merged_at | fromdateiso8601) > $since) | .labels[].name")
+          bump="patch"
+          grep -qx 'release:minor' <<< "$labels" && bump=minor
+          grep -qx 'release:major' <<< "$labels" && bump=major
+          echo "Bump: **$bump**" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          gh workflow run release.yml --repo "$REPO" --ref main -f bump="$bump" -f only_if_changed=true
+          echo "Started the release workflow." | tee -a "$GITHUB_STEP_SUMMARY"

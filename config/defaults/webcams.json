@@ -1,0 +1,22 @@
+[
+  {"id": "kiruna-irf", "name": "Kiruna all-sky (IRF)", "country": "SE", "lat": 67.84, "lon": 20.41, "allsky": true,
+   "url": "https://www.irf.se/alis/allsky/krn/latest_small.jpeg", "source": "https://www.irf.se/"},
+  {"id": "uit-asc1", "name": "UiT all-sky 1", "country": "NO", "lat": 69.35, "lon": 20.36, "allsky": true,
+   "url": "https://fox.phys.uit.no/ASC/Latest_ASC01.png", "source": "https://fox.phys.uit.no/ASC/"},
+  {"id": "uit-asc2", "name": "UiT all-sky 2", "country": "NO", "lat": 69.35, "lon": 20.36, "allsky": true,
+   "url": "https://fox.phys.uit.no/ASC/Latest_ASC02.png", "source": "https://fox.phys.uit.no/ASC/"},
+  {"id": "sodankyla-ucl", "name": "Sodankylä all-sky (SGO)", "country": "FI", "lat": 67.37, "lon": 26.63, "allsky": true,
+   "url": "https://www.sgo.fi/Data/RealTime/Kuvat/UCL.jpg", "source": "https://www.sgo.fi/"},
+  {"id": "sodankyla-sod", "name": "Sodankylä sky camera (SGO)", "country": "FI", "lat": 67.42, "lon": 26.59,
+   "url": "https://www.sgo.fi/Data/RealTime/Kuvat/SOD.jpg", "source": "https://www.sgo.fi/"},
+  {"id": "porjus-1", "name": "Porjus 1", "country": "SE", "lat": 66.96, "lon": 19.82,
+   "url": "https://uk.jokkmokk.jp/photo/nr1/latest.jpg", "source": "https://uk.jokkmokk.jp/"},
+  {"id": "porjus-2", "name": "Porjus 2", "country": "SE", "lat": 66.96, "lon": 19.82,
+   "url": "https://uk.jokkmokk.jp/photo/nr2/latest.jpg", "source": "https://uk.jokkmokk.jp/"},
+  {"id": "porjus-3", "name": "Porjus 3", "country": "SE", "lat": 66.96, "lon": 19.82,
+   "url": "https://uk.jokkmokk.jp/photo/nr3/latest.jpg", "source": "https://uk.jokkmokk.jp/"},
+  {"id": "porjus-4", "name": "Porjus 4", "country": "SE", "lat": 66.96, "lon": 19.82,
+   "url": "https://uk.jokkmokk.jp/photo/nr4/latest.jpg", "source": "https://uk.jokkmokk.jp/"},
+  {"id": "porjus-5", "name": "Porjus 5", "country": "SE", "lat": 66.96, "lon": 19.82,
+   "url": "https://uk.jokkmokk.jp/photo/nr5/latest.jpg", "source": "https://uk.jokkmokk.jp/"}
+]

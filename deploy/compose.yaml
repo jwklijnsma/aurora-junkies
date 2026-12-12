@@ -1,0 +1,16 @@
+# docker compose up -d   ->  http://localhost:8080
+services:
+  aurora:
+    image: ghcr.io/jwklijnsma/aurora-junkies:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      AURORA_REFRESH: 60s
+      # AURORA_LOCATIONS_FILE: /config/locations.json
+      # AURORA_WEBCAMS_FILE: /config/webcams.json
+    volumes:
+      - aurora-data:/data
+      # - ./config:/config:ro
+volumes:
+  aurora-data:

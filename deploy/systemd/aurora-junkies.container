@@ -1,0 +1,26 @@
+# Podman Quadlet: copy to /etc/containers/systemd/, then
+#   systemctl daemon-reload && systemctl start aurora-junkies
+[Unit]
+Description=aurora-junkies (aurora dashboard)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=aurora-junkies
+Image=ghcr.io/jwklijnsma/aurora-junkies:latest
+AutoUpdate=registry
+PublishPort=8080:8080
+Volume=aurora-data:/data:U
+Environment=AURORA_REFRESH=60s
+NoNewPrivileges=true
+DropCapability=all
+ReadOnly=true
+HealthCmd=/usr/local/bin/aurora healthcheck
+HealthInterval=30s
+
+[Service]
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
