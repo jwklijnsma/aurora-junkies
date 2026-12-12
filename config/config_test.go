@@ -20,10 +20,12 @@ func TestDefaults(t *testing.T) {
 
 func TestInvalidValues(t *testing.T) {
 	cases := map[string]string{
-		"AURORA_REFRESH":   "5s",
-		"AURORA_KEEP_DAYS": "zero",
-		"AURORA_DEMO":      "maybe",
-		"AURORA_SWPC_URL":  "ftp://example",
+		"AURORA_REFRESH":        "5s",
+		"AURORA_KEEP_DAYS":      "zero",
+		"AURORA_DEMO":           "maybe",
+		"AURORA_SWPC_URL":       "ftp://example",
+		"AURORA_WEATHER_SOURCE": "darksky",
+		"AURORA_TELEGRAM_TOKEN": "only-the-token",
 	}
 	for k, v := range cases {
 		t.Run(k, func(t *testing.T) {

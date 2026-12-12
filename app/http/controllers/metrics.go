@@ -38,6 +38,13 @@ func (d *Deps) Metrics(w http.ResponseWriter, _ *http.Request) {
 		fmt.Fprintf(&b, "aurora_location_score{location=%q,country=%q} %g\n", l.ID, l.Country, l.Score)
 		fmt.Fprintf(&b, "aurora_location_probability_percent{location=%q,country=%q} %d\n", l.ID, l.Country, l.Probability)
 	}
+	storm, _ := d.Collector.Storm()
+	b.WriteString("# HELP aurora_storm_level Storm level: 0 quiet, 1 active, 2 storm watch, 3-7 G1-G5.\n")
+	b.WriteString("# TYPE aurora_storm_level gauge\n")
+	fmt.Fprintf(&b, "aurora_storm_level %d\n", storm.Level)
+	b.WriteString("# HELP aurora_storm_score Storm score behind the level.\n")
+	b.WriteString("# TYPE aurora_storm_score gauge\n")
+	fmt.Fprintf(&b, "aurora_storm_score %d\n", storm.Score)
 	st := d.Collector.Status()
 	b.WriteString("# HELP aurora_source_errors Data sources that failed on the last refresh.\n")
 	b.WriteString("# TYPE aurora_source_errors gauge\n")

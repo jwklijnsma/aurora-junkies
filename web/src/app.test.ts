@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { yLabels, yRange } from "./components/Chart";
 import { nightPolygon, subsolar } from "./geo";
 import { LANGS, MESSAGES, pickLang, translate } from "./i18n";
-import { colour, flareClass, intensity, SERIES } from "./series";
+import { colour, flareClass, intensity, SERIES, stormColour } from "./series";
+import { renderMarkdown } from "./pages/Guide";
 import type { Rated } from "./types";
 import { parseRoute, sortRated } from "./util";
 
@@ -84,5 +85,17 @@ describe("routing and sorting", () => {
     expect(sortRated(rows, "visibility", true).map((r) => r.id)).toEqual(["c", "a", "b"]);
     expect(sortRated(rows, "temp", false).map((r) => r.id)).toEqual(["c", "a", "b"]);
     expect(sortRated(rows, "name", false).map((r) => r.id)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("guide and storm", () => {
+  it("renders guide markdown with links in a new tab", () => {
+    const html = renderMarkdown("**Bz** see [NOAA](https://www.swpc.noaa.gov)");
+    expect(html).toContain("<strong>Bz</strong>");
+    expect(html).toContain('target="_blank"');
+  });
+  it("colours storm levels from blue to red", () => {
+    expect(stormColour(0)).toMatch(/^rgba\(62,110,230/);
+    expect(stormColour(7)).toMatch(/^rgba\(235,64,64/);
   });
 });

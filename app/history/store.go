@@ -183,6 +183,19 @@ func (s *Store) Latest(name string) (sw.Point, bool) {
 	return pts[len(pts)-1], true
 }
 
+// At returns the newest point of a series at or before t, if it is at most
+// maxAge older than t.
+func (s *Store) At(name string, t time.Time, maxAge time.Duration) (sw.Point, bool) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	pts := s.series[name]
+	i := sort.Search(len(pts), func(i int) bool { return pts[i].T > t.Unix() }) - 1
+	if i < 0 || t.Unix()-pts[i].T > int64(maxAge.Seconds()) {
+		return sw.Point{}, false
+	}
+	return pts[i], true
+}
+
 // Oldest returns the time of the first point of any series.
 func (s *Store) Oldest() time.Time {
 	s.mu.RLock()

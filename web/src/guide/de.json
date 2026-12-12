@@ -1,0 +1,229 @@
+{
+ "lang": "de",
+ "title": "Aurora-Guide: Von Sonnenflare bis Polarlicht",
+ "subtitle": "Wie erkenne ich Ausbrüche und was dann?",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Intro",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Dieser Guide benutzt das [Aurora Hunter Dashboard](https://www.aurora-junkies.net) als Beispiel, aber welches Frontend man benutzt macht nicht so viel aus. Die Daten hinter den ganzen Dashboards kommen beinah exklusiv von NOAA. Am Ende des Guides findet ihr eine Linkliste mit sowohl visuellen Produkten als auch Rohdaten, womit ihr z.B. euer eigenes Dashboard bauen könnt.\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase1",
+   "title": "Phase 1: Flare auf der Sonne",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Der ganze Zyklus beginnt mit einem **Ausbruch auf der Sonne**, gut zu erkennen auf der **GOES Thematic Map** von NOAA. Blau sind ruhige Regionen, gelb aktive Regionen und lila markiert Flare-Pixel. Wenn wir so ein Signal sehen, wird es interessant.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/goes_thematic_map.png",
+       "alt": "GOES Thematic Map",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "NOAA stellt außerdem ein **experimentelles “Latest Flare”** bereit - praktisch, um die **Stärke** des Flares zu sehen.  \nDie **Richtung** eines möglichen Auswurfs (CME) lässt sich daraus jedoch **nicht** ablesen; dafür brauchen wir **Coronagraph**-Bilder (siehe unten).\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/goes_last_flare.png",
+       "alt": "GOES Last Flare",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Zur **Stärke** schauen wir auf den **X-ray-Flux**. Es kann etwas dauern, bis sich die Kurve entwickelt, aber ein starker Flare sticht klar heraus. Höhere Klassen (C/M/**X**, z. B. **X5.1**) bedeuten einen energiereicheren Ausbruch - Polarlichter hängen später aber von der **CME-Geometrie** und dem **IMF** (Interplanetary Magnetic Field) ab.\nRechts sind drei X-Flares zu sehen, der letzte ist ein X5.1. Solche starken Flares passieren nicht oft in einem Sonnenzyklus.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/xray_flux.png",
+       "alt": "X-Ray Flux",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Ein möglicher Hinweis auf magnetische Verbindung zur Erde ist der **Protonenfluss**. Er reagiert oft erst nach Stunden. Generell sagt er **nicht direkt** etwas über Aurora aus, aber erhöhte Werte deuten auf stärkere **magnetische Konnektivität** hin - die Chance steigt, dass ein Auswurf uns trifft.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/proton_flux.png",
+       "alt": "Proton Flux",
+       "caption": ""
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Für die **Richtung** beobachten wir **LASCO C2/C3** und **GOES-19 CCOR-1** als visuelle Bestätigung. Im Idealfall sehen wir einen **Full-Halo** (heller Ring um die Sonne). Das spricht für eine erdgerichtete Komponente - auch wenn Halos leicht off-axis sein können. Zudem hat LASCO gelegentlich Update-Lücken. Also nicht vorschnell schließen, dass „nichts kommt“, nur weil dort kurz nichts zu sehen ist. Und so stark wie in dem Beispiel sind Halos ueblicherweise nicht - dies war ein X5.1 Flare. Am roten Ring ist deutlich zu erkennen, dass der Halo off-axis ist. Am Ende hat er die Erde auch 'nur' gestreift\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/lasco.png",
+       "alt": "Lasco C2+C3 + GOES-19 CCOR-1",
+       "caption": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase2",
+   "title": "Phase 2: Warten auf die Ankunft",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Je nach Geschwindigkeit dauert es typischerweise **1-4 Tage**, bis der Sturm eintrifft (extrem schnelle CMEs schaffen es in etwa **15-18 Stunden**). Währenddessen lohnt ein Blick auf Updates des **NOAA WSA-ENLIL**-Modells.\n\nIn den ENLIL-Plots gilt: **Gelber Kreis** = Sonne, **roter Punkt** = **STEREO-A**, **grüner Punkt** = Erde. Bedenkt: Das sind **Modelldaten** - CMEs können früher/später kommen oder die Erde knapp verfehlen.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/wsa-enlil.png",
+       "alt": "WSA-ENLIL",
+       "caption": "Ddie Erde wird von einem Sturm getroffen."
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Außerdem die **Echtzeit-Solarwinddaten** am **L1**-Punkt (z. B. DSCOVR) im Blick behalten. Sprünge bei **Geschwindigkeit (V)** und/oder **Dichte (N)** signalisieren meist die Ankunftsfront. Extrembeispiele zeigen hohe Spitzen; im Alltag sind die Maxima niedriger.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/speed_density.png",
+       "alt": "Speed+Density",
+       "caption": "Eine Welle ist angekommen und WSA-ENLIL sagt weitere vorraus."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase3",
+   "title": "Phase 3: Warten auf das Reconnection-Event",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Eine ankommende CME garantiert noch keine Sichtung. Entscheidend ist der **Bz**-Wert des IMF. **Südlich (negativ)** begünstigt die Kopplung; **Bt** (Gesamtfeld) verstärkt den Effekt. Ideal sind **möglichst negativer Bz** und **hoher Bt** - je größer die Spreizung, desto besser.\n**Bz fluktuiert** oft stark, häufig wellenförmig. Wenn er gerade ungünstig aussieht, kann er in wenigen Minuten perfekt sein. Am besten ist **stabil negativer** Bz; starke Schwankungen können einen bevorstehenden negativen Einbruch ankündigen.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/bt_bz.png",
+       "alt": "Bt+Bz",
+       "caption": "Bt und Bz Werte können sich sehr schnell ändern."
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Nützlich ist auch der **Hemispheric Power Index (HPI)** - ein Maß dafür, wie viel magnetische Energie das Erdmagnetfeld aufnimmt. Man erkennt oft eine Korrelation mit **Bt** und **Bz**. Als grobe Heuristik: ab etwa **50 GW** steigen die Chancen deutlich, ab **100 GW** wird es meist kräftig.  \nDer **Standort** zählt: je näher am Äquator, desto höher muss HPI für sichtbare Polarlichter sein.\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/hpi.png",
+       "alt": "HPI",
+       "caption": "Bei einem solchen Anstieg solltet ihr nicht mehr die Grafiken angucken, da wird's Zeit rauszugehen."
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Aber warum lest ihr noch? Jetzt heißt es **rausgehen** und den Himmel beobachten. **Lady Aurora** kann jederzeit beschließen zu tanzen - **wann und wo** genau, weiß niemand. Wissenschaftlich warten wir auf das **Reconnection-Event**, wenn Sonnenwind in das Erdmagnetfeld koppelt und entlang der Feldlinien zu den Polen fließt - dann „zündet\" die Aurora.\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coronalholes",
+   "title": "Über Koronale Löcher und Hochgeschwindigkeitsströme",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Nicht jedes Polarlicht beginnt mit einem Flare. In ruhigeren Sonnenphasen bemerkt man oft **koronale Löcher** - dunklere Bereiche auf EUV-Bildern, wo das Magnetfeld der Sonne ins All öffnet. Diese Regionen lassen **schnellen Sonnenwind** entweichen und bilden **Hochgeschwindigkeitsströme (HSS)**, die mit der Sonne mitrotieren.  \n\nWenn einer dieser Ströme an der Erde vorbeizieht, kann er **wiederkehrende geomagnetische Aktivität** auslösen - kleiner als flare-getriebene Stürme, aber oft länger anhaltend und leichter vorhersagbar.\n\nIm Gegensatz zu CMEs **explodieren Hochgeschwindigkeitsströme nicht plötzlich nach außen**. Stattdessen entstehen sie kontinuierlich aus dem Loch und interagieren mit dem langsameren Sonnenwind davor. Das erzeugt eine **Kompressionsregion** (CIR) - eine turbulente Grenzschicht, die das IMF verstärken und die Chance auf südwärts gerichteten Bz erhöhen kann.\n\nDiese Ereignisse erkennt man in **ACE/DSCOVR**-Daten als **allmählichen Anstieg der Geschwindigkeit (V)** auf etwa **600-800 km/s**, moderate **Dichte (N)** und einen **fluktuierenden Bz**, der gelegentlich nach Süden abfällt. Erwartet **Kp 4-6**-Werte und Polarlichter, die **2-4 Nächte** andauern statt einer intensiven kurzen Phase.\n\nKoronale Löcher **rotieren mit der Sonne (~27 Tage)**, sodass dasselbe Loch etwa einen Monat später wieder der Erde zugewandt sein kann - und ein weiteres Aurora-Fenster fast wie geplant erzeugt.  \n\nDiese werden manchmal **\"wiederkehrende\" Stürme** genannt. Sie sind perfekt für Aurora-Beobachter: vorhersagbar, langsam aufbauend und oft über mehrere Abende mit ruhigen, schimmernden Bögen.\n\nWährend des **Sonnenminimums** dominieren koronale Löcher die Aurora-Aktivität. Während des **Sonnenmaximums** koexistieren sie mit CMEs und bieten einen Mix aus explosiven und sanften Stürmen.\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kp",
+   "title": "Und was ist mit dem Kp-Wert?!",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "Ihr habt gemerkt: **Kp** spielt hier nur eine Nebenrolle - das ist Absicht:\n\n- **Kp** ist ein **3-Stunden-Index** und daher **rückblickend**.  \n- Er **akkumuliert** über 3 Stunden; rund um die Intervallgrenze kann kurz **Kp 0** erscheinen und dann wieder ansteigen - das kann täuschen.\n\nNutzt Kp als **groben Lageindikator**, wie weit das Oval nach Süden reicht. Für **Nowcast im Minutenbereich** sind **IMF/Solarwind** (**Bz**, **Bt**, **V**, **N**) sowie **HPI/OVATION** deutlich hilfreicher.  \nWenn Kp **rasch steigt**, lohnt sich der Blick nach draußen - statt weiterzulesen. ;)\n"
+      },
+      {
+       "type": "image",
+       "src": "/guide/kp.png",
+       "alt": "Kp",
+       "caption": "Der 3-Stunden-Zyklus des Kp Werts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "title": "Linkliste: Tools / Rohdaten / Webcams",
+   "blocks": [
+    {
+     "columns": [
+      {
+       "type": "text",
+       "markdown": "- [Auroral Oval (now)](https://spaceweather2.uit.no/noswe/Aurora/Nowcast/tromso.jpg)\n- [Auroral Oval (+1h)](https://spaceweather2.uit.no/noswe/Aurora/Forecast1h/tromso.jpg)\n- [Auroral Oval (+4h)](https://spaceweather2.uit.no/noswe/Aurora/Forecast4h/tromso.jpg)\n- [WSA-ENLIL](https://www.swpc.noaa.gov/products/wsa-enlil-solar-wind-prediction)  \n- [GOES Last Flare](https://services.swpc.noaa.gov/images/flares/)  \n- [GOES X-ray-Flux](https://www.swpc.noaa.gov/products/goes-x-ray-flux)  \n- [GOES Thematic Map](https://services.swpc.noaa.gov/images/animations/suvi/primary/map/latest.png)  \n- [GOES Protonenfluss](https://www.swpc.noaa.gov/products/goes-proton-flux)  \n- [CCOR-1 Diff Coronagraph](https://services.swpc.noaa.gov/images/animations/ccor1-diff/latest.jpg)   \n- [LASCO C2](https://services.swpc.noaa.gov/images/animations/lasco-c2/latest.jpg)  \n- [LASCO C3](https://services.swpc.noaa.gov/images/animations/lasco-c3/latest.jpg)  \n- [Delta B](https://services.swpc.noaa.gov/images/animations/geospace/global/latest.png)  \n- [Real-Time Solar Wind (V, N, Bz, Bt)](https://www.swpc.noaa.gov/products/real-time-solar-wind)  \n- [OVATION „Aurora - 30-min Forecast“](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast)  \n- [OVATION Probability JSON](https://services.swpc.noaa.gov/json/ovation_aurora_latest.json)  \n- [Planetary K-Index (Kp)](https://www.swpc.noaa.gov/products/planetary-k-index)  \n"
+      },
+      {
+       "type": "text",
+       "markdown": "- [ENLIL Time Series JSON](https://services.swpc.noaa.gov/json/enlil_time_series.json)\n- [Solar Wind Magnetic Field JSON](https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json)\n- [Planetary K Index 1m JSON](https://services.swpc.noaa.gov/json/planetary_k_index_1m.json)\n- [Planetary K Index JSON](https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json)\n- [Propagated Solar Wind 1h JSON](https://services.swpc.noaa.gov/products/geospace/propagated-solar-wind-1-hour.json)\n- [X-Ray Flux 3d JSON](https://services.swpc.noaa.gov/json/goes/primary/xrays-3-day.json)\n- [Integral Protons 3d JSON](https://services.swpc.noaa.gov/json/goes/primary/integral-protons-3-day.json)\n- [Solar Wind Plasma 3d JSON](https://services.swpc.noaa.gov/products/solar-wind/plasma-3-day.json)\n- [Solar Wind Magnectics 3d JSON](https://services.swpc.noaa.gov/products/solar-wind/mag-3-day.json)\n- [Hemispheric Power Index TXT](https://services.swpc.noaa.gov/text/aurora-nowcast-hemi-power.txt)\n"
+      },
+      {
+       "type": "text",
+       "markdown": "- [Abisko (SE)](https://aurorainfo.eu/aurora-live-cameras/abisko-lights-over-lapland-sweden-aurora-live-camera.jpg)\n- [Nordkapp (NO)](https://live-image.panomax.com/cams/5067/recent_reduced.jpg)\n- [Porjus (SE)](https://uk.jokkmokk.jp/photo/nr3/latest.jpg)\n- [Setermoen (NO)](https://www.yr.no/webcams/1/2000/setermoen/3.jpg)\n- [Skjervøy (NO)](https://www.yr.no/webcams/1/900/skjervoy/1.jpg)\n"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

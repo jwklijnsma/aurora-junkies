@@ -14,7 +14,20 @@ the app at start-up with a clear message.
 | `AURORA_WEBCAMS_FILE` | built in | JSON file that replaces the built-in webcams. |
 | `AURORA_DEMO` | `false` | Made-up data and placeholder images, no network. For trying it out and screenshots. |
 | `AURORA_SWPC_URL` | `https://services.swpc.noaa.gov` | NOAA SWPC base URL (a mirror, or a test server). |
+| `AURORA_WEATHER_SOURCE` | `metno` | `metno`: MET Norway (the yr.no model) first, Open-Meteo for places it cannot answer. `openmeteo`: Open-Meteo only. |
+| `AURORA_METNO_URL` | `https://api.met.no` | MET Norway base URL. |
 | `AURORA_WEATHER_URL` | `https://api.open-meteo.com` | Open-Meteo base URL (for example a self-hosted Open-Meteo). |
+| `AURORA_TELEGRAM_TOKEN`, `AURORA_TELEGRAM_CHAT_ID` | unset | Send storm level changes to a Telegram chat (set both). |
+
+## Storm alerts
+
+Every minute the newest Bz, Dst, Kp, speed, Bt, dynamic pressure, density and hemispheric
+power are turned into a score and a storm level: Quiet, Active, Storm Watch, G1 to G5.
+A level only changes after it held for 10 minutes (up) or 20 minutes (down), and
+downgrades within 2 hours of the last alert are not announced, so a single spike never
+pings you. The level shows in the header of every page, in `/api/v1/now` and as
+`aurora_storm_level` in `/metrics`. With a Telegram bot token and chat id set, every
+change is also sent to that chat.
 
 ## Your own locations
 
@@ -25,7 +38,8 @@ the app at start-up with a clear message.
 ]
 ```
 
-`id` is optional (made from the name). Names must be unique, latitude -90..90,
+`id` is optional (made from the name). The built-in list has about 180 places, most of
+them in northern Scandinavia, plus Antarctic stations for the southern lights. Names must be unique, latitude -90..90,
 longitude -180..180. The built-in list is in
 [`config/defaults/locations.json`](https://github.com/jwklijnsma/aurora-junkies/blob/main/config/defaults/locations.json).
 

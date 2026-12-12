@@ -17,7 +17,8 @@ Charts on the dashboard show three days back and three days ahead. A vertical li
 | Speed / Density (ahead) | km/s, p/cm³ | WSA-ENLIL model at Earth, dashed line | A model, not a measurement. Arrival times are often off by hours. |
 | Probability (per place) | % | OVATION grid value nearest the place (1°) | The main number for a specific spot. |
 | Darkness | 0–100 | Sun position, computed locally | 100 when the sun is below -12° (nautical twilight), 0 from sunrise. |
-| Clear sky | 0–100 | Open-Meteo cloud cover | 100 minus cloud cover. |
+| Clear sky | 0–100 | MET Norway or Open-Meteo | 100 minus cloud cover and haze (haze from visibility, Open-Meteo only). |
+| Storm level | Quiet … G5 | Computed from the values above | See [Storm alerts](../getting-started/configuration.md#storm-alerts). |
 | Score | 0–100 | Probability × darkness × clear sky | One number to sort places and webcams by. |
 
 Colours are the same everywhere: blue is quiet, green is good, yellow is strong, red is extreme. They always mean "how good is this for aurora", not "how large is this value". A red Bz is therefore very southward, which is a good thing.
@@ -29,3 +30,4 @@ Colours are the same everywhere: blue is quiet, green is good, yellow is strong,
 - **Map**: the OVATION oval on a map with the night side shaded, every location (coloured by score) and every webcam.
 - **Webcams**: every camera, sortable by score, probability, clear sky or temperature. The arrow links to the camera owner's site.
 - **Locations**: every place in a table, sortable by any column.
+- **Guide**: toxyl's guide from flare to northern lights: what to watch on each chart, and when (English and German).
