@@ -108,10 +108,13 @@ func TestLiveSources(t *testing.T) {
 		t.Errorf("best location %v", now["best_location"])
 	}
 
-	// the 7-day products went into the history on the first fetch
+	// the longer products went into the history on the first fetch
 	ser := get(t, h, "/api/v1/series?range=7d&points=50", 200)
+	if kp := ser["series"].(map[string]any)["kp"].(map[string]any); len(kp["points"].([]any)) < 3 {
+		t.Fatalf("kp backfill: %v", kp)
+	}
 	bt := ser["series"].(map[string]any)["bt"].(map[string]any)
-	if n := len(bt["points"].([]any)); n < 3 {
+	if n := len(bt["points"].([]any)); n < 2 {
 		t.Fatalf("bt points %d", n)
 	}
 	if len(ser["forecast"].(map[string]any)["speed_ahead"].(map[string]any)["points"].([]any)) == 0 {

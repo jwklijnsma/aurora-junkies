@@ -1,5 +1,5 @@
 // Package spaceweather fetches and parses the NOAA SWPC products the dashboard
-// shows: solar wind (RTSW and the 7-day products), estimated Kp, GOES X-ray flux,
+// shows: solar wind (RTSW), estimated and 3-hourly Kp, GOES X-ray flux,
 // hemispheric power, Dst, the ENLIL forecast and the OVATION aurora grid.
 //
 // The parsers take raw bytes, so tests feed them fixtures without a network.
@@ -164,86 +164,6 @@ func ParseRTSWWind(b []byte) (Samples, error) {
 	return s, nil
 }
 
-// table reads the products/*.json format: an array of arrays whose first row
-// holds the column names.
-func table(b []byte) ([]map[string]any, error) {
-	var rows [][]any
-	if err := json.Unmarshal(b, &rows); err != nil {
-		return nil, err
-	}
-	if len(rows) == 0 {
-		return nil, nil
-	}
-	head := make([]string, len(rows[0]))
-	for i, h := range rows[0] {
-		head[i], _ = h.(string)
-	}
-	out := make([]map[string]any, 0, len(rows)-1)
-	for _, r := range rows[1:] {
-		m := map[string]any{}
-		for i, v := range r {
-			if i < len(head) {
-				m[head[i]] = v
-			}
-		}
-		out = append(out, m)
-	}
-	return out, nil
-}
-
-// ParseProductMag reads products/solar-wind/mag-7-day.json (history backfill).
-func ParseProductMag(b []byte) (Samples, error) {
-	rows, err := table(b)
-	if err != nil {
-		return nil, fmt.Errorf("mag product: %w", err)
-	}
-	s := Samples{}
-	for _, r := range rows {
-		ts, _ := r["time_tag"].(string)
-		t, err := parseTime(ts)
-		if err != nil {
-			continue
-		}
-		if v, ok := num(r["bt"]); ok {
-			s.Add(Bt, t, v)
-		}
-		if v, ok := num(r["bz_gsm"]); ok {
-			s.Add(Bz, t, v)
-		}
-	}
-	s.Sort()
-	return s, nil
-}
-
-// ParseProductPlasma reads products/solar-wind/plasma-7-day.json.
-func ParseProductPlasma(b []byte) (Samples, error) {
-	rows, err := table(b)
-	if err != nil {
-		return nil, fmt.Errorf("plasma product: %w", err)
-	}
-	s := Samples{}
-	for _, r := range rows {
-		ts, _ := r["time_tag"].(string)
-		t, err := parseTime(ts)
-		if err != nil {
-			continue
-		}
-		d, dok := num(r["density"])
-		v, vok := num(r["speed"])
-		if dok {
-			s.Add(Density, t, d)
-		}
-		if vok {
-			s.Add(Speed, t, v)
-		}
-		if dok && vok {
-			s.Add(DynPressure, t, pressure(d, v))
-		}
-	}
-	s.Sort()
-	return s, nil
-}
-
 // ParseKp1m reads json/planetary_k_index_1m.json (estimated Kp per minute).
 func ParseKp1m(b []byte) (Samples, error) {
 	var rows []struct {
@@ -265,6 +185,44 @@ func ParseKp1m(b []byte) (Samples, error) {
 			s.Add(Kp, t, *r.Est)
 		case r.Kp != nil:
 			s.Add(Kp, t, *r.Kp)
+		}
+	}
+	s.Sort()
+	return s, nil
+}
+
+// ParseKp3h reads products/noaa-planetary-k-index.json: the official 3-hourly
+// Kp for the last week, objects or (older format) a table. Only used to start
+// the history; the 1-minute estimate takes over from there.
+func ParseKp3h(b []byte) (Samples, error) {
+	var rows []map[string]any
+	if err := json.Unmarshal(b, &rows); err != nil {
+		var table [][]any
+		if err2 := json.Unmarshal(b, &table); err2 != nil || len(table) < 2 {
+			return nil, fmt.Errorf("kp 3h: %w", err)
+		}
+		head := table[0]
+		for _, r := range table[1:] {
+			m := map[string]any{}
+			for i, v := range r {
+				if i < len(head) {
+					if h, ok := head[i].(string); ok {
+						m[h] = v
+					}
+				}
+			}
+			rows = append(rows, m)
+		}
+	}
+	s := Samples{}
+	for _, r := range rows {
+		ts, _ := r["time_tag"].(string)
+		t, err := parseTime(ts)
+		if err != nil {
+			continue
+		}
+		if v, ok := num(r["Kp"]); ok {
+			s.Add(Kp, t, v)
 		}
 	}
 	s.Sort()
@@ -297,14 +255,12 @@ func ParseXRay(b []byte) (Samples, error) {
 	return s, nil
 }
 
-// ParseDst reads products/kyoto-dst.json ([{time_tag, dst}] or the table form).
+// ParseDst reads products/kyoto-dst.json ([{time_tag, dst}]).
 func ParseDst(b []byte) (Samples, error) {
 	s := Samples{}
 	var rows []map[string]any
 	if err := json.Unmarshal(b, &rows); err != nil {
-		if rows, err = table(b); err != nil {
-			return nil, fmt.Errorf("dst: %w", err)
-		}
+		return nil, fmt.Errorf("dst: %w", err)
 	}
 	for _, r := range rows {
 		ts, _ := r["time_tag"].(string)

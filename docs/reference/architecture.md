@@ -26,5 +26,6 @@ The Go side follows a Laravel-style layout, standard library only:
 When one NOAA product fails, the others still update; the failing source shows up in
 the header, in `/api/v1/info` and in `aurora_source_errors`.
 
-On the first start the 7-day NOAA products are read, so the History page has a week
-of data straight away. From then on the 1-day products are fetched every minute.
+On the first start the week of X-rays, Kp and Dst that NOAA publishes is read. Real-time
+solar wind covers about a day, so Bt, Bz, speed and density history starts there and grows
+every minute.

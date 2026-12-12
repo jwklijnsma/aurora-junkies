@@ -26,7 +26,7 @@ Colours are the same everywhere: blue is quiet, green is good, yellow is strong,
 ## The pages
 
 - **Dashboard**: every chart, the Sun and coronagraph images, the ENLIL model, the current values, the aurora oval and the ten best webcams right now.
-- **History**: the same series over 24 hours up to 90 days, with min/avg/max. NOAA publishes 7 days; anything older is history this install has kept itself.
+- **History**: the same series over 24 hours up to 90 days, with min/avg/max. NOAA publishes about a day of real-time solar wind and a week of X-rays, Kp and Dst; anything older is history this install has kept itself.
 - **Map**: the OVATION oval on a map with the night side shaded, every location (coloured by score) and every webcam.
 - **Webcams**: every camera, sortable by score, probability, clear sky or temperature. The arrow links to the camera owner's site.
 - **Locations**: every place in a table, sortable by any column.
