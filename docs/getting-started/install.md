@@ -2,7 +2,7 @@
 
 aurora-junkies needs outbound HTTPS to `services.swpc.noaa.gov`, `api.met.no`, `api.open-meteo.com`,
 `sdo.gsfc.nasa.gov`, `soho.nascom.nasa.gov` and the webcam hosts. Browsers load map tiles
-from `basemaps.cartocdn.com`. Nothing else, no API keys.
+from `server.arcgisonline.com`. Nothing else, no API keys.
 
 ## Docker / Podman
 

@@ -1,5 +1,5 @@
 // Package history keeps the measured series on disk, so the History page can show
-// more than the 7 days NOAA publishes. Recent data stays at full resolution
+// more than the day or week NOAA publishes. Recent data stays at full resolution
 // (1 minute); older data is folded into 10-minute averages.
 package history
 
@@ -52,7 +52,7 @@ func Open(dir string, keepDays int) (*Store, error) {
 	defer f.Close()
 	zr, err := gzip.NewReader(f)
 	if err != nil {
-		return s, nil // a broken file is not fatal: start over, NOAA refills 7 days
+		return s, nil // a broken file is not fatal: start over, NOAA refills what it has
 	}
 	var disk map[string][][2]float64
 	if err := json.NewDecoder(zr).Decode(&disk); err != nil {

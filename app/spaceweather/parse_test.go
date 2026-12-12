@@ -50,24 +50,14 @@ func TestRTSW(t *testing.T) {
 	}
 }
 
-func TestProducts(t *testing.T) {
-	m, err := ParseProductMag(read(t, PathMag7d))
-	if err != nil {
-		t.Fatal(err)
+func TestKp3h(t *testing.T) {
+	k, err := ParseKp3h(read(t, PathKp3h))
+	if err != nil || len(k[Kp]) != 2 || k[Kp][1].V != 2.33 {
+		t.Fatalf("%v %+v", err, k)
 	}
-	if len(m[Bt]) != 2 || len(m[Bz]) != 1 || m[Bz][0].V != -3.1 {
-		t.Fatalf("%+v", m)
-	}
-	p, err := ParseProductPlasma(read(t, PathPlasma7d))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(p[Speed]) != 2 || len(p[Density]) != 1 || len(p[DynPressure]) != 1 {
-		t.Fatalf("%+v", p)
-	}
-	want := time.Date(2026, 12, 5, 17, 0, 0, 0, time.UTC).Unix()
-	if p[Speed][0].T != want {
-		t.Fatalf("time %d", p[Speed][0].T)
+	old := []byte(`[["time_tag","Kp","a_running","station_count"],["2026-12-05 00:00:00.000","3.00","15","8"]]`)
+	if k, err := ParseKp3h(old); err != nil || k[Kp][0].V != 3 {
+		t.Fatalf("table form: %v %+v", err, k)
 	}
 }
 

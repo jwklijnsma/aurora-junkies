@@ -28,9 +28,10 @@ export function AuroraMap({ ovation, locations, webcams, interactive = true, cen
       boxZoom: interactive, keyboard: interactive, touchZoom: interactive, minZoom: 1,
       preferCanvas: true,
     });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 12,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+    // Esri's dark grey canvas: free with attribution, no key (CARTO now wants one)
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16,
+      attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
     }).addTo(m);
     if (!interactive) m.fitBounds([[-60, -170], [82, 170]]); // the whole oval, both hemispheres
     layer.current = L.layerGroup().addTo(m);

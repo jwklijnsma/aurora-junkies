@@ -13,8 +13,7 @@ import (
 var (
 	PathRTSWMag   = "/json/rtsw/rtsw_mag_1m.json"
 	PathRTSWWind  = "/json/rtsw/rtsw_wind_1m.json"
-	PathMag7d     = "/products/solar-wind/mag-7-day.json"
-	PathPlasma7d  = "/products/solar-wind/plasma-7-day.json"
+	PathKp3h      = "/products/noaa-planetary-k-index.json"
 	PathKp1m      = "/json/planetary_k_index_1m.json"
 	PathXRay1d    = "/json/goes/primary/xrays-1-day.json"
 	PathXRay7d    = "/json/goes/primary/xrays-7-day.json"
@@ -69,8 +68,7 @@ type job struct {
 	into  *Samples
 }
 
-// Fetch gets the recent data. With backfill it also reads the 7-day products,
-// which is what a fresh install starts its history with.
+// Fetch gets the recent data. With backfill it also reads the longer products.
 func (c *Client) Fetch(ctx context.Context, backfill bool) *Result {
 	r := &Result{Samples: Samples{}, Forecast: Samples{}, Errors: map[string]string{}}
 	jobs := []job{
@@ -82,11 +80,13 @@ func (c *Client) Fetch(ctx context.Context, backfill bool) *Result {
 		{PathHemiPower, ParseHemiPower, &r.Samples},
 		{PathEnlil, ParseEnlil, &r.Forecast},
 	}
+	// A fresh install starts with a week of X-rays and 3-hourly Kp. NOAA retired
+	// the 7-day solar wind products; Bt, Bz, speed and density history starts
+	// with the real-time data (about a day) and grows from there.
 	if backfill {
 		jobs = append(jobs,
-			job{PathMag7d, ParseProductMag, &r.Samples},
-			job{PathPlasma7d, ParseProductPlasma, &r.Samples},
 			job{PathXRay7d, ParseXRay, &r.Samples},
+			job{PathKp3h, ParseKp3h, &r.Samples},
 		)
 	}
 	var mu sync.Mutex

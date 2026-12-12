@@ -9,7 +9,7 @@ All data comes from public sources. Please respect their terms.
 | Sun image (AIA 193 Å) | [NASA SDO](https://sdo.gsfc.nasa.gov/) |
 | Coronagraph (LASCO C3) | [SOHO](https://soho.nascom.nasa.gov/) (ESA/NASA) |
 | Cloud cover, temperature, wind | [MET Norway](https://api.met.no/) (CC BY 4.0, the yr.no model) and [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) |
-| Map tiles | © OpenStreetMap contributors, © CARTO |
+| Map tiles | Esri World Dark Gray Canvas (Esri, HERE, Garmin, © OpenStreetMap contributors) |
 | Webcams | Their owners, linked from every webcam card: among others IRF Kiruna, UiT, FMI, Sodankylä Geophysical Observatory, UNIS/KHO, University of Alaska, University of Calgary (TREx), yr.no, Panomax, jokkmokk.jp and the Antarctic programmes of Australia, Russia, Japan, Germany, Norway, New Zealand and NOAA |
 
 ## toxyl's aurora-junkies
