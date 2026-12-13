@@ -95,7 +95,7 @@ export function Dashboard({ refresh }: { refresh: number }) {
         </figure>
       </section>
       <section className="dash-cams">
-        {(cams.data?.webcams ?? []).slice(0, 10).map((c) => (
+        {(cams.data?.webcams ?? []).filter((c) => c.available).slice(0, 10).map((c) => (
           <CamCard key={c.id} cam={c} compact />
         ))}
       </section>

@@ -64,6 +64,23 @@ func (c *Cache) Register(id string, s Source) {
 	}
 }
 
+// Broken reports whether the last fetch of an image failed and no copy is
+// cached. An image that was never fetched is not broken.
+func (c *Cache) Broken(id string) bool {
+	if c.Fake != nil {
+		return false
+	}
+	c.mu.Lock()
+	e, ok := c.entries[id]
+	c.mu.Unlock()
+	if !ok {
+		return false
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.img.Err != "" && len(e.img.Data) == 0
+}
+
 // ErrUnknown is returned for an id that was never registered.
 var ErrUnknown = errors.New("unknown image")
 
