@@ -27,7 +27,7 @@ Open <http://localhost:8080>. No API keys. Try it without network with `-e AUROR
 | Dashboard | Bt, Bz, speed, density, pressure, X-rays, HPI, Dst and Kp for the last 3 days, ENLIL 3 days ahead, the Sun, the coronagraph, the aurora oval and the best webcams now |
 | History | 24 hours to 90 days, with min/avg/max (kept on disk, not just what NOAA still publishes) |
 | Map | OVATION oval, night side, every location and webcam |
-| Webcams | ~50 all-sky and sky cameras, Arctic and Antarctic, ranked by score, probability, clear sky or temperature |
+| Webcams | 46 all-sky and sky cameras, Arctic and Antarctic, ranked by score, probability, clear sky or temperature |
 | Locations | About 180 places: probability × darkness × clear sky = score |
 | Guide | From solar flare to northern lights: what to watch, and when (EN/DE) |
 

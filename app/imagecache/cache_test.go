@@ -42,8 +42,14 @@ func TestCache(t *testing.T) {
 	if hits.Load() != 1 {
 		t.Fatalf("cached copy not used: %d fetches", hits.Load())
 	}
+	if c.Broken("html") {
+		t.Fatal("broken before the first fetch")
+	}
 	if _, err := c.Get(ctx, "html"); err == nil {
 		t.Fatal("html accepted as an image")
+	}
+	if !c.Broken("html") || c.Broken("cam") {
+		t.Fatal("broken flags")
 	}
 	if _, err := c.Get(ctx, "nope"); !errors.Is(err, ErrUnknown) {
 		t.Fatal(err)
@@ -55,6 +61,9 @@ func TestCache(t *testing.T) {
 	img, err = c.Get(ctx, "cam")
 	if err != nil || len(img.Data) == 0 || img.Err == "" {
 		t.Fatalf("%v %+v", err, img.Err)
+	}
+	if c.Broken("cam") {
+		t.Fatal("a stale copy is not broken")
 	}
 }
 

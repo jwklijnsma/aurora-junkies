@@ -414,7 +414,8 @@ type Rated struct {
 type RatedCam struct {
 	webcams.Webcam
 	locations.Conditions
-	Image string `json:"image"`
+	Image     string `json:"image"`
+	Available bool   `json:"available"` // false: the camera's last image could not be fetched
 }
 
 // Locations returns every location rated now, best first.
@@ -438,9 +439,15 @@ func (c *Collector) Webcams() []RatedCam {
 	out := make([]RatedCam, len(c.o.Webcams))
 	for i, w := range c.o.Webcams {
 		out[i] = RatedCam{Webcam: w, Conditions: locations.Rate(w.Place, c.ovation, c.weather[w.ID], now),
-			Image: "/api/v1/images/cam/" + w.ID}
+			Image: "/api/v1/images/cam/" + w.ID, Available: !c.o.Images.Broken("cam/" + w.ID)}
 	}
-	sort.SliceStable(out, func(i, j int) bool { return better(out[i].Conditions, out[j].Conditions) })
+	// cameras that are down go last, whatever their score
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Available != out[j].Available {
+			return out[i].Available
+		}
+		return better(out[i].Conditions, out[j].Conditions)
+	})
 	return out
 }
 

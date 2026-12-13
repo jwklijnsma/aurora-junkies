@@ -53,6 +53,7 @@ export interface Webcam extends Rated {
   source: string;
   allsky: boolean;
   image: string;
+  available: boolean;
 }
 
 export interface OvationResponse {
