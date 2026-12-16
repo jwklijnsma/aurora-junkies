@@ -58,6 +58,9 @@ func New(cfg *config.Config, log *slog.Logger, o Options) (*App, error) {
 	if err != nil {
 		return nil, err
 	}
+	if o.Now != nil {
+		store.SetClock(o.Now)
+	}
 	ua := "aurora-junkies/" + cfg.Version + " (+https://github.com/jwklijnsma/aurora-junkies)"
 	images := imagecache.New(2 * time.Minute)
 	images.UserAgent = ua

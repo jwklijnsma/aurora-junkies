@@ -68,6 +68,13 @@ func Open(dir string, keepDays int) (*Store, error) {
 	return s, nil
 }
 
+// SetClock replaces the clock used for retention and compaction (tests pin it).
+func (s *Store) SetClock(now func() time.Time) {
+	s.mu.Lock()
+	s.now = now
+	s.mu.Unlock()
+}
+
 // Add merges new samples. A sample for a timestamp that is already there
 // replaces it (NOAA revises recent values).
 func (s *Store) Add(in sw.Samples) {
