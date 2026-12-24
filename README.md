@@ -34,6 +34,27 @@ Open <http://localhost:8080>. No API keys. Try it without network with `-e AUROR
 Plus storm levels (Quiet … G5) with optional Telegram alerts, `/metrics` for Prometheus,
 a JSON API, and English, Nederlands and Frysk.
 
+## How it works
+
+One container fetches the public data, keeps its own history and serves the page.
+
+```mermaid
+flowchart LR
+  noaa[NOAA SWPC<br>solar wind, Kp, OVATION, ENLIL] --> fetch
+  sun[NASA SDO and SOHO<br>Sun and coronagraph images] --> fetch
+  meteo[Open-Meteo<br>cloud cover] --> fetch
+  cams[Public all-sky webcams] --> fetch
+  subgraph box[aurora container]
+    fetch[Fetchers] --> store[(History on disk<br>90 days by default)]
+    store --> score[Storm level and<br>location score]
+    score --> api[JSON API and<br>embedded React UI]
+    score --> metrics["/metrics"]
+  end
+  api --> browser([Browser])
+  metrics --> prom[Prometheus and Grafana]
+  score -. "optional" .-> tg[Telegram alerts]
+```
+
 ## How it is built
 
 - **Go** in a Laravel-style layout (`app/`, `bootstrap/`, `config/`, `routes/`, an
